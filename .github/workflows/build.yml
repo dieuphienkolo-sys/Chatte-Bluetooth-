@@ -18,6 +18,8 @@ jobs:
         run: |
           flutter create --platforms=android --org com.example --project-name chat_hors_ligne tmp_app
           cp App/Main.dart tmp_app/lib/main.dart
+      - name: Correctif demarrage
+        run: sed -i 's/await demanderPermissions();/await demanderPermissions(); await Nearby().stopAdvertising(); await Nearby().stopDiscovery(); await Nearby().stopAllEndpoints();/' tmp_app/lib/main.dart
       - name: Ajouter les paquets
         working-directory: tmp_app
         run: flutter pub add nearby_connections permission_handler
